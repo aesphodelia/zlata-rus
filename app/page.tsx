@@ -39,7 +39,7 @@ const PRODUCTS = [
   { name: 'ГОРЧИЧНОЕ МАСЛО', image: '/assets/oil-mustard.png', link: '/oil-mustard' },
   { name: 'ПОДСОЛНЕЧНОЕ МАСЛО', image: '/assets/oil-sunflower.png', link: '/oil-sunflower' },
   { name: 'ЛЬНЯНАЯ МУКА', image: '/assets/flour-linen.png', link: '/flour-linen' },
-  { name: 'КУНЖУТНАЯ МУКА', image: '/assets/flour-sesame.png' },
+  { name: 'КУНЖУТНАЯ МУКА', image: '/assets/flour-sesame.png', link: '#contacts' },
 ] as const;
 
 const CONTACT_INFO = {
@@ -49,7 +49,7 @@ const CONTACT_INFO = {
   legalAddress: '658046, Алтайский край, Первомайский р-н, с.п. Санниковский сельсовет, с. Санниково, мкр. Промышленный, влд. 7.',
 } as const;
 
-const GOOGLE_FORMS_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdv3fxAzTtGYdBerq2iiY62aVSoc9DRb14_uz27UrxZOTx0GA/viewform?embedded=true';
+const GOOGLE_FORMS_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdv3fxAzTtGYdBerq2iiY62aVSoc9DRb14_uz27UrxZOTx0GA/viewform';
 
 const FOOTER_LINKS = [
   { href: '#1', label: 'УСЛОВИЯ ИСПОЛЬЗОВАНИЯ' },
@@ -119,70 +119,29 @@ const PARTNER_PARAGRAPHS = [
 
 const formatPhone = (phone: string) => phone.replace(/\s\(.*\)/, '').replace(/-/g, '');
 
-function ExpandableText({ children, className = '' }: { children: React.ReactNode; className?: string }) {
-  const [isExpanded, setIsExpanded] = useState(false);
-  const contentRef = useRef<HTMLDivElement>(null);
-  
-  useEffect(() => {
-    if (contentRef.current) {
-      if (isExpanded) {
-        // Получаем реальную высоту контента для плавной анимации
-        const fullHeight = contentRef.current.scrollHeight;
-        contentRef.current.style.maxHeight = fullHeight + 'px';
-        // Убираем line-clamp после небольшой задержки
-        setTimeout(() => {
-          if (contentRef.current && isExpanded) {
-            contentRef.current.classList.remove('line-clamp-8');
-          }
-        }, 50);
-      } else {
-        // Возвращаем line-clamp и сбрасываем max-height
-        contentRef.current.classList.add('line-clamp-8');
-        contentRef.current.style.maxHeight = '';
-      }
-    }
-  }, [isExpanded]);
-  
+function SectionHeader({ 
+  title, 
+  heading, 
+  className = '',
+  titleClassName = '',
+  headingClassName = '',
+  showSeparator = true,
+  mb = ''
+}: { 
+  title: string; 
+  heading: string;
+  className?: string;
+  titleClassName?: string;
+  headingClassName?: string;
+  showSeparator?: boolean;
+  mb?: string;
+}) {
+  const marginBottom = mb || '';
   return (
-    <div className={className}>
-      {/* Desktop: всегда показываем полный текст */}
-      <div className="hidden md:block">
-        {children}
-      </div>
-      
-      {/* Mobile: обрезанный текст с анимацией */}
-      <div className="md:hidden">
-        <div 
-          ref={contentRef}
-          className="overflow-hidden transition-all duration-500 ease-in-out line-clamp-8"
-        >
-          {children}
-        </div>
-        <button
-          onClick={() => setIsExpanded(!isExpanded)}
-          className="mt-4 w-full md:w-auto px-6 py-3 bg-[#D7B56D] hover:bg-[#fed272] text-[#1C3B3E] font-bold text-base rounded-lg transition-all duration-300 shadow-md hover:shadow-lg flex items-center justify-center gap-2 group active:scale-95"
-        >
-          <span>{isExpanded ? 'Скрыть' : 'Показать ещё'}</span>
-          <svg 
-            className={`w-5 h-5 transition-transform duration-300 ${isExpanded ? 'rotate-180' : ''}`} 
-            fill="none" 
-            stroke="currentColor" 
-            viewBox="0 0 24 24"
-          >
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-          </svg>
-        </button>
-      </div>
-    </div>
-  );
-}
-
-function SectionHeader({ title, heading }: { title: string; heading: string }) {
-  return (
-    <div className="text-center flex flex-col items-center gap-3">
-      <img src="/assets/separator.svg" alt="decor" className="w-full h-auto opacity-70 my-4 md:my-8" />
-      <p className="text-lg md:text-2xl lg:text-3xl font-semibold uppercase">{title}</p>
-      <h2 className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-semibold uppercase tracking-tight mt-4 w-fit bg-linear-to-r from-[#1C3B3E] to-[#19474B] bg-clip-text text-transparent">{heading}</h2>
+    <div className={`text-center flex flex-col items-center  ${marginBottom} ${className}`}>
+      {showSeparator && <img src="/assets/separator.svg" alt="decor" className="w-full h-auto opacity-70 my-4 md:my-8" />}
+      <p className={`text-lg md:text-xl lg:text-2xl font-semibold uppercase ${titleClassName}`}>{title}</p>
+      <h2 className={`text-3xl md:text-4xl lg:text-5xl font-semibold uppercase tracking-tight mt-4 md:mt-6 w-fit bg-linear-to-r from-[#1C3B3E] to-[#19474B] bg-clip-text text-transparent ${headingClassName}`}>{heading}</h2>
     </div>
   );
 }
@@ -191,7 +150,7 @@ function NavLink({ href, label, className = '', onClick }: { href: string; label
   return (
     <Link
       href={href}
-      className={`text-[#D7B56D] hover:text-[#D7B56D] transition-all text-md uppercase relative group ${className}`}
+      className={`text-[#D7B56D] hover:text-[#D7B56D] transition-all text-base md:text-[20px] uppercase relative group ${className}`}
       onClick={onClick}
     >
       {label}
@@ -217,7 +176,7 @@ function ContactBox({ icon, href, children, className = '' }: { icon: React.Reac
   return (
     <a
       href={href}
-      className={`flex items-center gap-2 px-4 py-2 border border-[#D7B56D] rounded-lg text-[#D7B56D] hover:bg-[rgba(215,181,109,0.1)] transition-colors ${className}`}
+      className={`flex items-center gap-3 px-4 py-2 border border-[#D7B56D] rounded-lg text-[#D7B56D] hover:bg-[rgba(215,181,109,0.1)] transition-colors ${className}`}
     >
       {icon}
       {children}
@@ -252,7 +211,7 @@ function ToggleSection({
             <h4 className="text-xl md:text-2xl lg:text-3xl xl:text-4xl pb-4 md:pb-6 ml-2 md:ml-6 lg:ml-12 font-black bg-linear-to-r from-[#7C622B] to-[#FFD170] bg-clip-text w-fit text-transparent">
               {data[selectedIndex].title}
             </h4>
-            <BulletList items={data[selectedIndex].details} className="border border-[#D7B56D] rounded-xl md:rounded-2xl py-4 md:py-6 px-4 md:px-6 lg:px-8 w-full" />
+            <BulletList items={data[selectedIndex].details} className="border border-[#D7B56D] rounded-xl md:rounded-2xl py-4 md:py-6 px-4 md:px-6 lg:px-8 w-full text-md md:text-lg lg:text-xl xl:text-2xl" />
           </div>
         </div>
       </div>
@@ -316,7 +275,7 @@ export default function Home() {
   const handlePackagingChange = createToggleHandler(setChosenPackaging, setPackagingOpacity);
 
   return (
-    <div className="min-h-screen w-full bg-transparent text-[#0f2f31]" style={{ backgroundImage: 'linear-gradient(rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.4)), url(/assets/back.png)', backgroundSize: 'contain', backgroundRepeat: 'repeat', backgroundPosition: 'center top' }}>
+    <div className="min-h-screen w-full bg-transparent text-[#0f2f31]" style={{ backgroundImage: 'linear-gradient(rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.4)), url(/assets/back.png)', backgroundSize: 'contain', backgroundRepeat: 'repeat', backgroundPosition: 'left top' }}>
       <header className={`top-0 left-0 w-full z-50 fixed bg-[#1C3B3E] border-b border-[rgba(215,181,109,0.2)] shadow-[0_12px_40px_rgba(3,10,12,0.65)] transition-transform duration-600 ease-in-out ${isHeaderVisible ? 'translate-y-0' : '-translate-y-11/12'}`}>
         <div className="w-full mx-auto px-4">
           <div className="hidden xl:flex justify-center py-4">
@@ -343,34 +302,34 @@ export default function Home() {
         </div>
         
         <div className="border-y-2 border-[#D7B56D] hidden lg:block fixed w-full py-2 z-40 bg-[#1C3B3E]/95 backdrop-blur-sm transition-all duration-700 shadow-[0_4px_20px_rgba(215,181,109,0.35)] border-b border-t">
-          <div className="max-w-[1200px] w-full mx-auto px-6 py-2 border border-[#D7B56D] rounded-2xl relative flex items-center justify-between">
-            <nav className="flex flex-wrap gap-10 items-center">
+          <div className="max-w-[1290px] w-full mx-auto pl-5 pr-2 py-1 border border-[#D7B56D] rounded-2xl relative flex items-center justify-between">
+            <nav className="flex flex-wrap gap-5 items-center">
               {NAV_LINKS.map((link) => (
                 <NavLink key={link.href} href={link.href} label={link.label} />
               ))}
             </nav>
             
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2 md:gap-3">
               <ContactBox
                 icon={
-                  <svg className="w-5 h-5 text-[#D7B56D]" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <svg className="w-8 h-8 text-[#D7B56D]" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                   </svg>
                 }
                 href={`tel:${formatPhone(CONTACT_INFO.phone)}`}
               >
-                <span className="text-md uppercase tracking-wide">{CONTACT_INFO.phone.split(' ')[0]}</span>
+                <span className="text-base md:text-[20px]">{CONTACT_INFO.phone.split(' ')[0]}</span>
               </ContactBox>
               
               <ContactBox
                 icon={
-                  <svg className="w-5 h-5 text-[#D7B56D]" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <svg className="w-8 h-9 text-[#D7B56D]" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                   </svg>
                 }
                 href={`mailto:${CONTACT_INFO.email}`}
               >
-                <span className="text-xs uppercase tracking-wide font-semibold">{CONTACT_INFO.email}</span>
+                <span className="text-base md:text-[20px]">{CONTACT_INFO.email}</span>
               </ContactBox>
             </div>
           </div>
@@ -383,7 +342,7 @@ export default function Home() {
             <Link
               key={link.href}
               href={link.href}
-              className="text-white hover:text-[#D7B56D] transition-colors text-xs tracking-[0.35em] uppercase font-semibold relative group"
+              className="text-white hover:text-[#D7B56D] transition-colors text-base md:text-[20px] tracking-[0.35em] uppercase font-semibold relative group"
             >
               {link.label}
               <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#D7B56D] transition-all duration-300 group-hover:w-full"></span>
@@ -396,7 +355,7 @@ export default function Home() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="text-white hover:text-[#D7B56D] text-center py-2 md:py-3 border-b border-white/10 last:border-0 uppercase tracking-[0.2em] md:tracking-[0.3em] font-medium text-xs md:text-sm"
+                className="text-white hover:text-[#D7B56D] text-center py-2 md:py-3 border-b border-white/10 last:border-0 uppercase tracking-[0.2em] md:tracking-[0.3em] font-medium text-base md:text-[20px]"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
                 {link.label}
@@ -420,25 +379,23 @@ export default function Home() {
           />
           <div className="absolute inset-0 bg-linear-to-b from-[rgba(0,0,0,0.5)] to-[rgb(19,45,49)]" />
           <div className="relative z-10 mx-auto text-center px-4">
-            <h1 className="text-xl sm:text-2xl md:text-4xl lg:text-5xl xl:text-7xl text-white/90 font-semibold leading-tight drop-shadow-[0_15px_45px_rgba(0,0,0,0.65)] flex justify-center">
+            <h1 className="text-xl sm:text-2xl md:text-4xl lg:text-5xl xl:text-[64px] text-white/90 font-semibold leading-tight drop-shadow-[0_15px_45px_rgba(0,0,0,0.65)] flex justify-center">
               АЛТАЙСКОЕ МАСЛО ХОЛОДНОГО ОТЖИМА
             </h1>
           </div>
         </section>
 
         <section id="about" className="py-2 mx-4 overflow-hidden">
-          <div className="max-w-[85%] mx-auto px-4">
+          <div className="max-w-[1600px] mx-auto px-4">
             <SectionHeader title="О НАС" heading="КАЧЕСТВО АЛТАЯ - НА ВЕСЬ МИР" />
             <div className="py-4 md:py-6 text-base md:text-lg lg:text-xl xl:text-2xl mb-8 grid md:grid-cols-[1.6fr_0.4fr] border border-[#D7B56D] bg-[#1C3B3E] shadow-md shadow-neutral-500 gap-6 md:gap-12 items-center mt-6 md:mt-12 rounded-2xl md:rounded-4xl">
               <div className="p-4 md:p-6 lg:p-8 text-[#D7B56D]">
-                <ExpandableText>
                   <p className="mb-4 md:mb-6 leading-6 md:leading-7 lg:leading-9">
                     Алтайский край – это сокровищница России. Наша главная задача – создать уникальный продукт премиум-класса, который станет эталоном качества. Чтобы, глядя на бутылку "Злата Русь" на полке в любом уголке России или за рубежом, люди сразу понимали: это лучшее, что может дать наша земля.
                   </p>
                   <p className="leading-6 md:leading-7 lg:leading-9">
                     Наше масло – это посол Алтая, его силы и чистоты. Мы активно развиваем экспорт, чтобы делиться этим русским качеством с миром. И наш логотип – голова медведя – выбран не случайно. Это символ мощи, надежности и духа нашей великой страны, которую во всем мире знают и уважают.
                   </p>
-                </ExpandableText>
               </div>
               <div className="w-36 h-36 md:w-60 md:h-60 lg:w-72 lg:h-72 mx-auto md:mx-0">
                 <img src="/assets/circle.svg" alt="Орнамент" className="w-full h-full object-contain p-6" />
@@ -448,7 +405,7 @@ export default function Home() {
         </section>
 
         <section id="advantages" className="py-2 bg-transparent rounded-[28px] mx-4 overflow-hidden">
-          <div className="max-w-[85%] mx-auto px-4">
+          <div className="max-w-[1600px] mx-auto px-4">
             <SectionHeader title="ПОЧЕМУ ВЫБИРАЮТ НАС?" heading="НАШИ ПРЕИМУЩЕСТВА" />
             <div className="grid md:grid-cols-3 gap-4 mt-8">
               {ADVANTAGES.map((advantage) => (
@@ -471,19 +428,17 @@ export default function Home() {
         </section>
 
         <section id="partners" className="relative overflow-hidden rounded-[28px] mx-4">
-          <div className="relative max-w-[85%] mx-auto px-4">
+          <div className="relative max-w-[1600px] mx-auto px-4">
             <div className="space-y-4 md:space-y-8 text-base md:text-lg lg:text-xl xl:text-2xl mb-6 leading-relaxed rounded-[12px] md:rounded-[16px] p-4 md:p-6 lg:p-8 text-[#D7B56D] bg-[#1C3B3E] border border-[#D7B56D] shadow-lg shadow-neutral-500">
-              <ExpandableText>
                 {PARTNER_PARAGRAPHS.map((paragraph, index) => (
                   <p key={index} className="px-2 md:px-4 mb-4 last:mb-0">{paragraph}</p>
                 ))}
-              </ExpandableText>
             </div>
           </div>
         </section>
 
         <section id="catalog" className="py-2 rounded-[28px] mx-4 overflow-hidden">
-          <div className="max-w-[85%] mx-auto px-4 py-2">
+          <div className="max-w-[1600px] mx-auto px-4 py-2">
             <SectionHeader title="МЫ ПРОИЗВОДИМ ПРЕМИУМ МАСЛА И МУКУ" heading="КАТАЛОГ" />
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 lg:gap-8 mt-8 mb-6">
               {PRODUCTS.map((product) => (
@@ -493,12 +448,16 @@ export default function Home() {
                     <img src={product.image} alt={product.name} className="h-48 md:h-56 lg:h-64 xl:h-72 max-h-72 object-contain" />
                   </div>
                   <div className="relative z-20">
-                    <h3 className="text-base md:text-lg lg:text-xl xl:text-2xl mx-auto font-bold mb-2 md:mb-3 uppercase tracking-wide bg-linear-to-r from-[#7C622B] to-[#FFD170] bg-clip-text w-fit text-transparent px-2">{product.name}</h3>
+                    <h3 className="text-md md:text-lg lg:text-xl xl:text-2xl mx-auto font-bold mb-2 md:mb-3 uppercase tracking-wide bg-linear-to-r from-[#7C622B] to-[#FFD170] bg-clip-text w-fit text-transparent px-2">{product.name}</h3>
                     <p className="text-sm md:text-base lg:text-lg xl:text-xl text-[#D7B56D] bg-clip-text">Цену уточняйте у менеджера</p>
                     <div className="w-full bg-[#D7B56D] h-px my-4 md:my-6"></div>
-                    <a className="bg-transparent hover:underline underline-offset-4 cursor-pointer hover:text-[#fed272] transition-all duration-300 text-sm md:text-base lg:text-lg xl:text-xl border-[#D7B56D] text-[#D7B56D]">
-                      Узнать подробнее
-                    </a>
+                    <Link
+                      href={product.link ?? '#contacts'}
+                      className="relative inline-flex justify-center text-sm md:text-base lg:text-lg xl:text-xl text-[#D7B56D] transition-all duration-300 group cursor-pointer hover:text-[#fed272eb]"
+                    >
+                      <span className="pr-2">Узнать подробнее</span>
+                      <span className="absolute -bottom-1 left-0 h-0.5 w-0 bg-[#D7B56D] transition-all duration-300 group-hover:w-full"></span>
+                    </Link>
                   </div>
                 </div>
               ))}
@@ -507,12 +466,8 @@ export default function Home() {
         </section>
 
         <section id="delivery" className="py-2 bg-transparent rounded-[28px] mx-4 overflow-hidden">
-          <div className="max-w-[85%] mx-auto px-4 py-2">
-            <div className="text-center mb-8 md:mb-16 flex flex-col items-center">
-              <img src="/assets/separator.svg" alt="decor" className="w-full h-auto opacity-70 my-4 md:my-8" />
-              <p className="text-lg md:text-2xl lg:text-3xl font-semibold uppercase">КУДА И КАК МЫ ДОСТАВЛЯЕМ?</p>
-              <h2 className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-semibold uppercase tracking-tight mt-4 w-fit bg-linear-to-r from-[#1C3B3E] to-[#19474B] bg-clip-text text-transparent">ДОСТАВКА</h2>
-            </div>
+          <div className="max-w-[1600px] mx-auto px-4 py-2">
+            <SectionHeader title="КУДА И КАК МЫ ДОСТАВЛЯЕМ?" heading="ДОСТАВКА" />
             <div className="px-4 md:px-6 lg:px-10 py-4 md:py-6 rounded-2xl md:rounded-3xl lg:rounded-4xl text-base md:text-lg lg:text-xl xl:text-2xl mb-8 md:mb-12 mt-6 md:mt-8 bg-[#1C3B3E] text-[#D7B56D] border border-[#D7B56D] shadow-lg shadow-neutral-700">
               <ul className="space-y-1 leading-relaxed">
                 {DELIVERY_NOTICE.map((item, index) => (
@@ -545,50 +500,37 @@ export default function Home() {
         </section>
 
         <section id="contacts" className="py-2 rounded-[28px] mx-4 overflow-hidden">
-          <div className="max-w-[85%] mx-auto px-4 py-2">
-            <div className="text-center flex flex-col items-center mb-8 md:mb-16">
-              <img src="/assets/separator.svg" alt="decor" className="w-full h-auto opacity-70 my-4 md:my-8" />
-              <p className="text-lg md:text-2xl lg:text-3xl font-semibold uppercase">СВЯЖИТЕСЬ С НАМИ:</p>
-              <h2 className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-semibold uppercase tracking-tight mt-4 md:mt-6 w-fit bg-linear-to-r from-[#1C3B3E] to-[#19474B] bg-clip-text text-transparent">КОНТАКТЫ</h2>
-            </div>
-            <div className="grid md:grid-cols-[0.8fr_1.2fr] gap-8 md:gap-16 lg:gap-32 mt-6 md:mt-8">
+          <div className="max-w-[1600px] mx-auto px-4 py-2">
+            <SectionHeader title="СВЯЖИТЕСЬ С НАМИ:" heading="КОНТАКТЫ" />
+            <div className="grid md:grid-cols-[0.8fr_1.2fr] gap-8 md:gap-16 lg:gap-32 mt-6 md:mt-8 items-end">
               <div>
                 <h3 className="text-lg md:text-xl lg:text-2xl font-semibold mb-3 md:mb-4 text-[#0f2f31]">Оставьте вашу заявку:</h3>
                 <div className="p-4 md:p-6 lg:p-8 rounded-[12px] md:rounded-[16px] bg-[#1C3B3E] border border-[#D7B56D] shadow-lg shadow-neutral-700">
-                  <p className="text-[#D7B56D] leading-6 md:leading-7 lg:leading-8 mb-4 md:mb-6 text-base md:text-lg lg:text-xl xl:text-2xl">
+                  <p className="text-[#D7B56D] leading-6 md:leading-7 lg:leading-8 mb-4 md:mb-6 text-base md:text-lg lg:text-2xl">
                     Для того, чтобы связаться с нами, заполните форму ниже и оставьте ваши данные.
                   </p>
                   <p className="text-[#D7B56D] leading-6 md:leading-7 lg:leading-8 mb-6 md:mb-8 text-base md:text-lg lg:text-xl xl:text-2xl">
                     Мы гарантируем защиту ваших данных и их конфиденциальность. Менеджер свяжется с вами в течении 3-х рабочих дней.
                   </p>
-                  {GOOGLE_FORMS_URL ? (
-                    <div className="w-full overflow-hidden rounded-lg">
-                      <iframe
-                        src={GOOGLE_FORMS_URL}
-                        width="100%"
-                        height="400"
-                        frameBorder="0"
-                        marginHeight={0}
-                        marginWidth={0}
-                        className="w-full"
-                        title="Форма обратной связи"
-                      >
-                        Загрузка…
-                      </iframe>
-                    </div>
-                  ) : (
-                    <div className="text-center py-8 md:py-12 text-[#D7B56D] text-base md:text-lg lg:text-xl border-2 border-dashed border-[#D7B56D] rounded-lg">
-                      <p>Ссылка на Google Forms будет добавлена позже</p>
-                    </div>
-                  )}
+                  <a href={GOOGLE_FORMS_URL} target="_blank" className="relative overflow-hidden rounded-xl bg-linear-to-t">
+                    <img
+                      src="/assets/google-forms-logo.png"
+                      alt="Google Forms"
+                      className="h-full object-contain p-2"
+                    />
+                  </a>
+                  
                 </div>
+                <a href={GOOGLE_FORMS_URL} target="_blank" className="w-full py-3 px-6 bg-[#1c3b3e] hover:bg-[#29494b] text-white font-bold text-base md:text-lg lg:text-xl xl:text-2xl rounded-full transition-all duration-300 shadow-md flex items-center justify-center gap-2 group cursor-pointer mt-2">
+                  <span>Связаться</span>
+                </a>
               </div>
               <div className="text-[#D7B56D]">
-                <p className="text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-semibold mb-4 md:mb-6 w-fit bg-linear-to-r from-[#1C3B3E] to-[#19474B] bg-clip-text text-transparent">Мы всегда на связи:</p>
+                <p className="text-2xl md:text-3xl lg:text-5xl font-semibold mb-4 md:mb-6 w-fit bg-linear-to-r from-[#1C3B3E] to-[#19474B] bg-clip-text text-transparent">Мы всегда на связи:</p>
                 <div className="p-4 md:p-6 lg:p-8 rounded-[12px] md:rounded-[16px] bg-[#1C3B3E] border border-[#D7B56D] shadow-lg shadow-neutral-700">
                   <div className="space-y-4 md:space-y-6">
                     <div>
-                      <p className="text-base md:text-lg lg:text-xl xl:text-2xl 2xl:text-3xl">
+                      <p className="text-base md:text-lg lg:text-xl xl:text-[32px]">
                         <strong className="font-semibold">Телефон:</strong>{' '}
                         <a href={`tel:${formatPhone(CONTACT_INFO.phone)}`} className="hover:text-[#fed272] transition-colors underline underline-offset-2 md:underline-offset-4">{CONTACT_INFO.phone}</a>
                       </p>
@@ -619,7 +561,7 @@ export default function Home() {
       </main>
 
       <footer className="pt-8 md:pt-12 lg:pt-16 text-white bg-[#1C3B3E]">
-        <div className="max-w-[85%] mx-auto px-4 space-y-8 md:space-y-12">
+        <div className="max-w-[1600px] mx-auto px-4 space-y-8 md:space-y-12">
           <div className="flex flex-col md:flex-row items-center md:items-start gap-x-96 gap-y-8 md:gap-y-16">
             <div className="flex items-center gap-5">
               <div className="h-24 md:h-32 lg:h-36 ml-2 md:ml-4">
@@ -631,7 +573,7 @@ export default function Home() {
                 <a
                   key={link.href}
                   href={link.href}
-                  className="text-white/90 hover:text-[#d7b56d] font-semibold text-sm md:text-base lg:text-lg transition-colors"
+                  className="text-white/90 hover:text-[#d7b56d] font-semibold text-sm md:text-base lg:text-md transition-colors"
                 >
                   {link.label}
                 </a>
