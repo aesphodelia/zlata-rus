@@ -2,6 +2,8 @@
 
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
+import { ProductCarousel } from './components/ProductCarousel';
+import { Preloader } from './components/Preloader';
 
 const NAV_LINKS = [
   { href: '#about', label: 'О НАС' },
@@ -114,21 +116,21 @@ const PACKAGING_METHODS = ['Упаковка', 'Паллет', 'Коробка']
 
 const PARTNER_PARAGRAPHS = [
   'Мы производим свою продукцию из сырых семян подсолнечника, выращенных без использования химических удобрений. В процессе изготовления используется метод первого отжима, который позволяет маслу сохранять богатый витаминный состав семян и их натуральный вкус. Рафинированное масло теряет большую часть полезных свойств в процессе нагревания, поэтому мы не рекомендуем подвергать его температурной обработке. Лучше всего продукт подойдёт в качестве заправки для салатов, а также для приготовления соусов и консервирования',
-'Подсолнечное масло необходимо хранить в прохладном месте, куда не попадают солнечные лучи. Оптимальная температура хранения подсолнечного масла – от +5 до +20 °С. У нерафинированного масла срок хранения всего несколько месяцев, причем вскрытую бутылку лучше всего употребить в течение 4–5 недель.',
+  'Подсолнечное масло необходимо хранить в прохладном месте, куда не попадают солнечные лучи. Оптимальная температура хранения подсолнечного масла – от +5 до +20 °С. У нерафинированного масла срок хранения всего несколько месяцев, причем вскрытую бутылку лучше всего употребить в течение 4–5 недель.',
 ];
 
 const formatPhone = (phone: string) => phone.replace(/\s\(.*\)/, '').replace(/-/g, '');
 
-function SectionHeader({ 
-  title, 
-  heading, 
+function SectionHeader({
+  title,
+  heading,
   className = '',
   titleClassName = '',
   headingClassName = '',
   showSeparator = true,
   mb = ''
-}: { 
-  title: string; 
+}: {
+  title: string;
   heading: string;
   className?: string;
   titleClassName?: string;
@@ -184,19 +186,19 @@ function ContactBox({ icon, href, children, className = '' }: { icon: React.Reac
   );
 }
 
-function ToggleSection({ 
-  title, 
-  methods, 
-  data, 
-  selectedIndex, 
-  opacity, 
-  onSelect 
-}: { 
-  title: string; 
-  methods: string[]; 
-  data: { title: string; details: string[] }[]; 
-  selectedIndex: number; 
-  opacity: number; 
+function ToggleSection({
+  title,
+  methods,
+  data,
+  selectedIndex,
+  opacity,
+  onSelect
+}: {
+  title: string;
+  methods: string[];
+  data: { title: string; details: string[] }[];
+  selectedIndex: number;
+  opacity: number;
   onSelect: (index: number) => void;
 }) {
   return (
@@ -220,11 +222,10 @@ function ToggleSection({
           <button
             key={method}
             onClick={() => onSelect(index)}
-            className={`px-3 md:px-4 lg:px-6 py-2 md:py-3 rounded-full text-xs md:text-sm lg:text-base xl:text-lg focus:ring-0 border transition-colors cursor-pointer text-white ${
-              index === selectedIndex
-                ? 'bg-[#0f2f31] border-[#D7B56D]'
-                : 'bg-neutral-400 border-[rgba(215,181,109,0.5)]'
-            }`}
+            className={`px-3 md:px-4 lg:px-6 py-2 md:py-3 rounded-full text-xs md:text-sm lg:text-base xl:text-lg focus:ring-0 border transition-colors cursor-pointer text-white ${index === selectedIndex
+              ? 'bg-[#0f2f31] border-[#D7B56D]'
+              : 'bg-neutral-400 border-[rgba(215,181,109,0.5)]'
+              }`}
           >
             {method}
           </button>
@@ -276,6 +277,7 @@ export default function Home() {
 
   return (
     <div className="min-h-screen w-full bg-transparent text-[#0f2f31]" style={{ backgroundImage: 'linear-gradient(rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.4)), url(/assets/back.png)', backgroundSize: 'contain', backgroundRepeat: 'repeat', backgroundPosition: 'left top' }}>
+      <Preloader />
       <header className={`top-0 left-0 w-full z-50 fixed bg-[#1C3B3E] border-b border-[rgba(215,181,109,0.2)] shadow-[0_12px_40px_rgba(3,10,12,0.65)] transition-transform duration-600 ease-in-out ${isHeaderVisible ? 'translate-y-0' : '-translate-y-11/12'}`}>
         <div className="w-full mx-auto px-4">
           <div className="hidden xl:flex justify-center py-4">
@@ -300,7 +302,7 @@ export default function Home() {
             </button>
           </div>
         </div>
-        
+
         <div className="border-y-2 border-[#D7B56D] hidden lg:block fixed w-full py-2 z-40 bg-[#1C3B3E]/95 backdrop-blur-sm transition-all duration-700 shadow-[0_4px_20px_rgba(215,181,109,0.35)] border-b border-t">
           <div className="max-w-[1290px] w-full mx-auto pl-5 pr-2 py-1 border border-[#D7B56D] rounded-2xl relative flex items-center justify-between">
             <nav className="flex flex-wrap gap-5 items-center">
@@ -308,7 +310,7 @@ export default function Home() {
                 <NavLink key={link.href} href={link.href} label={link.label} />
               ))}
             </nav>
-            
+
             <div className="flex items-center gap-2 md:gap-3">
               <ContactBox
                 icon={
@@ -320,7 +322,7 @@ export default function Home() {
               >
                 <span className="text-base md:text-[20px]">{CONTACT_INFO.phone.split(' ')[0]}</span>
               </ContactBox>
-              
+
               <ContactBox
                 icon={
                   <svg className="w-8 h-9 text-[#D7B56D]" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -333,10 +335,10 @@ export default function Home() {
               </ContactBox>
             </div>
           </div>
-          
+
           <div className="absolute bottom-0 left-0 right-0 h-px bg-linear-to-r from-transparent via-[rgba(215,181,109,0.6)] to-transparent"></div>
         </div>
-        
+
         <nav className="hidden">
           {NAV_LINKS.map((link) => (
             <Link
@@ -390,12 +392,12 @@ export default function Home() {
             <SectionHeader title="О НАС" heading="КАЧЕСТВО АЛТАЯ - НА ВЕСЬ МИР" />
             <div className="py-4 md:py-6 text-base md:text-lg lg:text-xl xl:text-2xl mb-8 grid md:grid-cols-[1.6fr_0.4fr] border border-[#D7B56D] bg-[#1C3B3E] shadow-md shadow-neutral-500 gap-6 md:gap-12 items-center mt-6 md:mt-12 rounded-2xl md:rounded-4xl">
               <div className="p-4 md:p-6 lg:p-8 text-[#D7B56D]">
-                  <p className="mb-4 md:mb-6 leading-6 md:leading-7 lg:leading-9">
-                    Алтайский край – это сокровищница России. Наша главная задача – создать уникальный продукт премиум-класса, который станет эталоном качества. Чтобы, глядя на бутылку "Злата Русь" на полке в любом уголке России или за рубежом, люди сразу понимали: это лучшее, что может дать наша земля.
-                  </p>
-                  <p className="leading-6 md:leading-7 lg:leading-9">
-                    Наше масло – это посол Алтая, его силы и чистоты. Мы активно развиваем экспорт, чтобы делиться этим русским качеством с миром. И наш логотип – голова медведя – выбран не случайно. Это символ мощи, надежности и духа нашей великой страны, которую во всем мире знают и уважают.
-                  </p>
+                <p className="mb-4 md:mb-6 leading-6 md:leading-7 lg:leading-9">
+                  Алтайский край – это сокровищница России. Наша главная задача – создать уникальный продукт премиум-класса, который станет эталоном качества. Чтобы, глядя на бутылку "Злата Русь" на полке в любом уголке России или за рубежом, люди сразу понимали: это лучшее, что может дать наша земля.
+                </p>
+                <p className="leading-6 md:leading-7 lg:leading-9">
+                  Наше масло – это посол Алтая, его силы и чистоты. Мы активно развиваем экспорт, чтобы делиться этим русским качеством с миром. И наш логотип – голова медведя – выбран не случайно. Это символ мощи, надежности и духа нашей великой страны, которую во всем мире знают и уважают.
+                </p>
               </div>
               <div className="w-36 h-36 md:w-60 md:h-60 lg:w-72 lg:h-72 mx-auto md:mx-0">
                 <img src="/assets/circle.svg" alt="Орнамент" className="w-full h-full object-contain p-6" />
@@ -430,9 +432,9 @@ export default function Home() {
         <section id="partners" className="relative overflow-hidden rounded-[28px] mx-4">
           <div className="relative max-w-[1600px] mx-auto px-4">
             <div className="space-y-4 md:space-y-8 text-base md:text-lg lg:text-xl xl:text-2xl mb-6 leading-relaxed rounded-[12px] md:rounded-[16px] p-4 md:p-6 lg:p-8 text-[#D7B56D] bg-[#1C3B3E] border border-[#D7B56D] shadow-lg shadow-neutral-500">
-                {PARTNER_PARAGRAPHS.map((paragraph, index) => (
-                  <p key={index} className="px-2 md:px-4 mb-4 last:mb-0">{paragraph}</p>
-                ))}
+              {PARTNER_PARAGRAPHS.map((paragraph, index) => (
+                <p key={index} className="px-2 md:px-4 mb-4 last:mb-0">{paragraph}</p>
+              ))}
             </div>
           </div>
         </section>
@@ -440,7 +442,10 @@ export default function Home() {
         <section id="catalog" className="py-2 rounded-[28px] mx-4 overflow-hidden">
           <div className="max-w-[1600px] mx-auto px-4 py-2">
             <SectionHeader title="МЫ ПРОИЗВОДИМ ПРЕМИУМ МАСЛА И МУКУ" heading="КАТАЛОГ" />
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 lg:gap-8 mt-8 mb-6">
+            <div className="md:hidden mt-8 mb-6">
+              <ProductCarousel products={PRODUCTS} />
+            </div>
+            <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 lg:gap-8 mt-8 mb-6">
               {PRODUCTS.map((product) => (
                 <div key={product.name} className="border border-[#D7B56D] relative overflow-hidden rounded-2xl md:rounded-3xl lg:rounded-4xl pt-6 md:pt-8 lg:pt-10 pb-6 md:pb-8 bg-[#1C3B3E] text-center shadow-lg shadow-neutral-500">
                   <div className="absolute inset-x-4 md:inset-x-8 top-6 md:top-10"></div>
@@ -519,7 +524,7 @@ export default function Home() {
                       className="h-full object-contain p-2"
                     />
                   </a>
-                  
+
                 </div>
                 <a href={GOOGLE_FORMS_URL} target="_blank" className="w-full py-3 px-6 bg-[#1c3b3e] hover:bg-[#29494b] text-white font-bold text-base md:text-lg lg:text-xl xl:text-2xl rounded-full transition-all duration-300 shadow-md flex items-center justify-center gap-2 group cursor-pointer mt-2">
                   <span>Связаться</span>
