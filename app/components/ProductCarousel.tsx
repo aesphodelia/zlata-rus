@@ -19,7 +19,7 @@ interface ProductCarouselProps {
 export function ProductCarousel({ products }: ProductCarouselProps) {
     const [emblaRef, emblaApi] = useEmblaCarousel(
         { loop: true, align: 'center' },
-        [Autoplay({ delay: 3000, stopOnInteraction: false })]
+        [Autoplay({ delay: 5000, stopOnInteraction: false })]
     );
     const [selectedIndex, setSelectedIndex] = useState(0);
 

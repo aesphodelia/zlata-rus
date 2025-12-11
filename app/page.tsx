@@ -439,10 +439,10 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="catalog" className="py-2 rounded-[28px] mx-4 overflow-hidden">
+        <section id="catalog" className="py-2 md:rounded-[28px] rounded-none md:mx-4 mx-0 overflow-hidden">
           <div className="max-w-[1600px] mx-auto px-4 py-2">
             <SectionHeader title="МЫ ПРОИЗВОДИМ ПРЕМИУМ МАСЛА И МУКУ" heading="КАТАЛОГ" />
-            <div className="md:hidden mt-8 mb-6">
+            <div className="md:hidden mt-8 mb-6 -mx-4">
               <ProductCarousel products={PRODUCTS} />
             </div>
             <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 lg:gap-8 mt-8 mb-6">
